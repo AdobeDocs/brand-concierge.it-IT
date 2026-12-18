@@ -5,9 +5,9 @@ toc: true
 product_v2:
   - id: b6ee73fe-bdc6-47d9-99a2-80194514dd40
     internal-label: Brand Concierge
-source-git-commit: 91cbec8d6f4e4800e3bdc8c8f60bfe9ed168a963
+source-git-commit: 79bc10f81631c3a1bc6a99f5c0aa63b4aade8e5e
 workflow-type: tm+mt
-source-wordcount: '1702'
+source-wordcount: '1955'
 ht-degree: 1%
 ---
 
@@ -42,7 +42,7 @@ La creazione di un portinaio da un singolo URL del sito web è il punto di parte
 
 1. Attendere che il sistema applichi la configurazione di base. Il sistema crea anche uno stile visivo predefinito utilizzando colori e font tratti dal sito web e attiva competenze e integrazioni di base, come un’abilità generale di domanda e risposta connessa al contenuto del sito web.
 
-1. Verifica il portinaio nell’anteprima. Sono disponibili le visualizzazioni per desktop e dispositivi mobili. Seleziona **Nuovo** per riavviare una conversazione di prova.
+1. Verifica il portinaio nell’anteprima. Sono disponibili le visualizzazioni per desktop e dispositivi mobili. Select **New** per riavviare una conversazione di prova.
 
 >[!IMPORTANT]
 >
@@ -69,7 +69,7 @@ Un’integrazione può fornire più competenze e una competenza può utilizzare 
 
 ## Configurare le integrazioni
 
-Seleziona **Sfoglia integrazioni** per visualizzare il catalogo delle integrazioni disponibile.
+Select **Sfoglia integrazioni** per visualizzare il catalogo delle integrazioni disponibile.
 
 | Integrazione | Scopo | Note |
 |---|---|---|
@@ -99,7 +99,7 @@ Seleziona **Sfoglia integrazioni** per visualizzare il catalogo delle integrazio
 
 ## Configurare le abilità
 
-Le abilità determinano cosa può fare un concierge per i visitatori. Seleziona **Sfoglia abilità** per visualizzare il catalogo delle abilità disponibile.
+Le abilità determinano cosa può fare un concierge per i visitatori. Select **Sfoglia abilità** per visualizzare il catalogo delle abilità disponibile.
 
 | Competenza | Scopo | Integrazione o configurazione richiesta |
 |---|---|---|
@@ -119,7 +119,7 @@ Le abilità determinano cosa può fare un concierge per i visitatori. Seleziona 
 
 1. Rivedi e modifica le istruzioni iniziali dell’abilità in base alle esigenze.
 
-1. Seleziona **Salva** e verifica la modifica nell&#39;anteprima live.
+1. Select **Salva** e verifica la modifica nell&#39;anteprima live.
 
 >[!TIP]
 >
@@ -139,6 +139,24 @@ La stessa area include anche i seguenti contenuti modificabili:
 
 - **Guardrail:** Comportamenti o argomenti che il portiere deve evitare.
 - **Suggerimenti:** idee di richiesta di completamento che possono essere visualizzate dopo una risposta.
+
+## Migliorare le risposte utilizzando conversazioni e valutazioni
+
+Utilizza le conversazioni con i visitatori e il loro feedback per identificare dove Brand Concierge ha bisogno di contenuti sorgente più chiari o di istruzioni più specifiche. Questo collega la revisione continua con gli strumenti di configurazione e test di Composer.
+
+Per una console già attiva, convalida le modifiche in un ambiente di test prima di applicarle alla produzione.
+
+1. [Rivedi le trascrizioni delle conversazioni e i feedback](../analytics/analytics.md#review-conversation-transcripts) per capire cosa chiedono i visitatori e dove le risposte devono essere migliorate. Cerca domande ricorrenti, informazioni mancanti o risposte che non seguono le istruzioni che intendi dare.
+
+1. Identifica se il gap si trova nelle informazioni disponibili al portinaio o in come dovrebbe rispondere. Aggiorna l&#39;[origine delle conoscenze](../knowledge-sources/knowledge-sources.md) pertinente per i contenuti mancanti o imprecisi oppure perfeziona le istruzioni di concierge per la struttura di risposta, le linee guida del brand e gli argomenti da evitare.
+
+1. Salvare gli aggiornamenti delle risorse di conoscenza e delle istruzioni in Compositore. Per salvare queste modifiche non è necessario ridistribuire il codice del sito Web. Consenti il completamento di tutte le elaborazioni delle origini di conoscenza richieste prima di testare le risposte che dipendono dal contenuto aggiornato. Questa guida si applica alle modifiche alle istruzioni e alle origini della conoscenza, non alle modifiche al client Web o al codice di integrazione.
+
+1. Verifica le modifiche salvate nell&#39;anteprima live e utilizza [set di valutazione](../evaluation/evaluation.md) per confrontare le risposte con le risposte previste. Includi domande rappresentative sulle conversazioni esaminate, quindi rivedi i risultati contrassegnati e perfeziona, salva e riprova la configurazione in base alle esigenze.
+
+>[!TIP]
+>
+>Se il team dispone di query per la ricerca del sito, rivedi manualmente le query non identificate per identificare le informazioni di cui i visitatori hanno bisogno e le lacune nel contenuto. Il rappresentante Select effettua query come domande di valutazione e fornisce le risposte previste in base alle tue conoscenze.
 
 ## Configura tono e voce
 
@@ -160,11 +178,11 @@ Le impostazioni di stile visivo controllano l’aspetto del portinaio, tra cui:
 - Testo disclaimer legale
 - Colori scheda
 
-Modifica le impostazioni nell’interfaccia utente e utilizza l’anteprima live per rivedere le modifiche. Seleziona **Salva** per rendere le modifiche permanenti.
+Modifica le impostazioni nell’interfaccia utente e utilizza l’anteprima live per rivedere le modifiche. Select **Salva** per rendere le modifiche permanenti.
 
 ## Configurare i componenti chat
 
-I componenti Chat controllano i singoli elementi visualizzati dai visitatori nella finestra chat. Seleziona un componente nell’interfaccia utente per aprirne le impostazioni in un pannello laterale.
+I componenti Chat controllano i singoli elementi visualizzati dai visitatori nella finestra chat. Select un componente nell’interfaccia utente per aprirne le impostazioni in un pannello laterale.
 
 | Componente | Cosa controlla |
 |---|---|
@@ -195,7 +213,7 @@ Per informazioni sulla procedura completa, vedere [Prenotazione chat e riunione 
 
 1. [Attiva la prenotazione di chat e riunioni in tempo reale](../sales-handoff/configure-in-composer.md). Collega le integrazioni **[!UICONTROL Prenotazione riunioni]** e **[!UICONTROL Chat in tempo reale]**, quindi attiva l&#39;abilità **[!UICONTROL Trasferimento alle vendite]**.
 
-1. Seleziona **Simula** per testare l&#39;esperienza end-to-end. Immettere una domanda di esempio e confermare che l&#39;instradamento viene eseguito al flusso di abilità e coinvolgimento corretto.
+1. Select **Simula** per testare l&#39;esperienza end-to-end. Immettere una domanda di esempio e confermare che l&#39;instradamento viene eseguito al flusso di abilità e coinvolgimento corretto.
 
 ### Comportamento dopo la distribuzione
 

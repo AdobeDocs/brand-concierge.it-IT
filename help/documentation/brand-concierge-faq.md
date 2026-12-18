@@ -26,9 +26,9 @@ topic_v2:
     internal-label: Privacy
   - id: fd2e3797-f2ea-4b36-a9af-52acf5e90513
     internal-label: Customer profiles
-source-git-commit: 91cbec8d6f4e4800e3bdc8c8f60bfe9ed168a963
+source-git-commit: 3b8de3b1e81e084333b7f6d2602494d13152780b
 workflow-type: tm+mt
-source-wordcount: '1981'
+source-wordcount: '2782'
 ht-degree: 1%
 ---
 # Domande frequenti
@@ -37,13 +37,17 @@ Leggi questa sezione per le risposte alle domande più frequenti su Brand Concie
 
 ## Generale
 
-### Perché utilizzare Brand Concierge? Che problema risolve?
+### Perché utilizzare Brand Concierge? Quale problema risolve?
 
-Ulteriori ricerche si svolgono su strumenti di intelligenza artificiale esterni (ad esempio, ChatGPT, Gemini) invece che su siti web di marchi. I visitatori desiderano sempre più &quot;arrivare al punto&quot;, ad esempio &quot;Dimmi di X&quot;, &quot;Posso fare Y?&quot; Brand Concierge ti aiuta a mantenere tale conversazione sul sito: quando i visitatori arrivano sulle tue pagine (incluso da un assistente AI), possono continuare la conversazione con un assistente esperto sui tuoi contenuti. Puoi offrire un’esperienza coerente all’interno del marchio, invece di perderli per rispondere altrove a risposte generiche.
+Adobe Brand Concierge è una piattaforma di conversazione dinamica che aiuta i brand a coinvolgere gli acquirenti attraverso conversazioni personalizzate, guidandoli dall’individuazione di prodotti o servizi al passaggio successivo nel loro percorso di acquisto. Anziché richiedere agli acquirenti di navigare su più pagine e di connettere le informazioni da soli, consente loro di descrivere le proprie esigenze, esplorare opzioni e intraprendere azioni rilevanti all’interno della conversazione.
+
+Brand Concierge combina le tue origini di conoscenza configurate con il contesto della conversazione e i dati dei clienti disponibili attraverso integrazioni configurate per rendere l’esperienza rilevante per l’acquirente. I visitatori possono porre domande, confrontare le offerte e continuare a esplorare in base ai loro interessi e requisiti. Con le competenze e le integrazioni appropriate configurate, possono anche aggiungere prodotti a un carrello tramite l’integrazione nativa Adobe Commerce MCP (Model Context Protocol), completare i moduli tramite un’integrazione standard, prenotare una riunione o connettersi con un rappresentante umano.
+
+Il tuo team configura le origini di conoscenza, l’espressione del brand, le competenze e le integrazioni che modellano questa esperienza. Brand Concierge valuta anche le conversazioni e consiglia gli aggiornamenti per aiutare il tuo team a migliorarlo nel tempo. L’obiettivo è semplificare il percorso di acquisto collegando le azioni di individuazione, decisionali e conversione in un’esperienza di conversazione coerente e allineata al brand.
 
 ### Quali sono le differenze tra Brand Concierge e i chatbot?
 
-Brand Concierge si distingue dai chatbot tradizionali sfruttando l’intelligenza artificiale generativa appositamente addestrata sui contenuti e sui dati dei clienti della tua organizzazione, anziché affidarsi a risposte basate su script o a risultati web generici. Questo consente all’assistente di fornire risposte personalizzate basate sul comportamento dei singoli clienti, di integrarsi in modo approfondito con i tuoi strumenti e dati di Adobe, di imparare continuamente da ogni interazione e di interpretare con precisione le intenzioni dei clienti oltre la corrispondenza delle parole chiave di base.
+Brand Concierge utilizza l’intelligenza artificiale generativa per rispondere alle domande dei visitatori provenienti dalle origini di conoscenza configurate dal moderatore, anziché affidarsi a risposte fisse e basate su script o a risultati web generici. Per informazioni sulla configurazione del contenuto utilizzato per rispondere alle domande, vedere [Creare e gestire origini di conoscenza per Brand Concierge](knowledge-sources/knowledge-sources.md).
 
 ### Posso utilizzare Brand Concierge sia per B2C che per B2B?
 
@@ -94,9 +98,13 @@ Sì. **Dati sulla conversazione:** se la conversazione include informazioni pers
 
 ## Profili e personalizzazione
 
+### I visitatori possono continuare una conversazione quando si spostano tra le pagine?
+
+Le conversazioni permanenti consentono ai visitatori di continuare una conversazione Brand Concierge tra pagine all’interno dello stesso dominio e della stessa sessione. Una sessione termina dopo 30 minuti di inattività e una modifica del giorno di calendario avvia una nuova sessione. Questa continuità non si estende su più domini ed è diversa dalla memoria di conversazione a lungo termine. Conferma l’abilitazione della conversazione permanente per la distribuzione prima di affidarti alla continuità tra pagine diverse.
+
 ### Concierge utilizza i profili cliente (ad esempio, Real-Time CDP) per adattare le risposte? Cosa succede se il visitatore è parte di un percorso?
 
-Nell’ambito attuale, Concierge si concentra sui visitatori anonimi: risponde dalla conversazione e dalla knowledge base (sito web e catalogo), non da una ricerca in tempo reale dell’identità o dello stato del percorso in Real-Time CDP. Le funzionalità della roadmap includono lo sviluppo dei lead, il passaggio alle vendite e il retargeting, che si allinea maggiormente ai profili noti e al contesto del percorso. Personalizzazione delle risposte per &quot;questo visitatore ha un profilo?&quot; o &quot;dove si trovano in un percorso?&quot; è un miglioramento futuro. Per il momento, l’esperienza è simile per i visitatori anonimi.
+Brand Concierge può personalizzare le risposte utilizzando il contesto di conversazione e i dati dei clienti disponibili tramite integrazioni configurate. Ciò include la ricerca e la personalizzazione dei profili tramite un’integrazione nativa con Adobe Real-Time Customer Data Platform (Real-Time CDP). I dati cliente disponibili dipendono dalle integrazioni configurate per la distribuzione. Le risposte in base allo stato del percorso non sono attualmente supportate.
 
 ## Rollout e timeline
 
@@ -105,6 +113,22 @@ Nell’ambito attuale, Concierge si concentra sui visitatori anonimi: risponde d
 Grazie al lavoro in parallelo e alla collaborazione attiva, molte implementazioni vengono pubblicate in circa 6-9 settimane. La gestione temporanea può iniziare rapidamente una volta che gli input (URL, catalogo, linee guida del brand) sono pronti. Dopo l’impostazione dell’accordo e della produzione, puoi passare attraverso il tuning della qualità e un rollout controllato (ad esempio, 5%, quindi scalabilità al 100% in circa una settimana).
 
 ## Configurazione e controllo
+
+### L’aggiunta di un URL del sito web include tutte le pagine collegate e PDF?
+
+No. Un’origine di conoscenza dei collegamenti al sito web scansiona gli URL forniti singolarmente, in un file CSV o tramite una mappa del sito. Non acquisisce automaticamente ogni collegamento su una pagina aggiunta. Per includere un PDF collegato da tale pagina, fornisci anche l’URL di PDF. Questo ambito si applica ai collegamenti ai siti web, non all’indice di IA per la gestione dei contenuti di AEM connesso. Consulta [Creare un&#39;origine di conoscenza dei collegamenti al sito Web](knowledge-sources/knowledge-sources.md#create-a-website-links-knowledge-source).
+
+### Brand Concierge ripeterà una risposta approvata parola per parola?
+
+Non necessariamente. Brand Concierge compone le risposte dalle proprie origini di conoscenza configurate; incluse le domande frequenti fornisce informazioni, non uno script di risposta fisso. Non trattare l’acquisizione delle domande frequenti o le istruzioni di risposta come garanzia di una formulazione letterale. Consulta [Creare e gestire origini di conoscenza per Brand Concierge](knowledge-sources/knowledge-sources.md).
+
+### Posso migliorare le risposte senza ridistribuire il codice del sito web?
+
+Sì. Rivedi le conversazioni e i feedback, individua le informazioni di origine mancanti o le lacune nelle istruzioni e salva le corrispondenti modifiche delle origini di conoscenza o delle istruzioni nel Compositore. Consenti il completamento dell&#39;elaborazione dell&#39;origine richiesta, quindi verifica le modifiche salvate nei set di anteprima e valutazione. Per una console già attiva, effettua la convalida in un ambiente di test prima di applicare le modifiche alla produzione. Queste modifiche di configurazione salvate non richiedono la ridistribuzione del codice del sito Web; le modifiche al client Web o al codice di integrazione sono separate. Vedi [Migliorare le risposte utilizzando conversazioni e valutazioni](concierge-management/concierge-management.md#improve-responses-using-conversations-and-evaluations).
+
+### In che modo le query di ricerca sito possono contribuire a migliorare il concierge?
+
+Rivedi manualmente le query di ricerca dei siti de-identificate per identificare le informazioni di cui i visitatori hanno bisogno e le lacune nei contenuti. Il rappresentante Select effettua query come domande di valutazione e fornisce le risposte previste in base alle tue conoscenze. Utilizza i risultati per perfezionare il contenuto o le istruzioni sorgente e rieseguire il test. Vedi [Migliorare le risposte utilizzando conversazioni e valutazioni](concierge-management/concierge-management.md#improve-responses-using-conversations-and-evaluations).
 
 ### Come posso controllare la voce del brand?
 
@@ -203,6 +227,22 @@ Se noti un calo nel sentiment, indaga le cause sottostanti esaminando le query r
 
 ## Integrazione e assistenza tecnica
 
+### Perché il portinaio funziona nell’anteprima del Compositore ma non viene visualizzato sul mio sito web?
+
+Un’anteprima del Compositore funzionante non sostituisce la configurazione della superficie di distribuzione. Aggiungi e salva le regole del dominio e del percorso previste in modo che includano la pagina del sito web che stai testando. Verifica anche lo script installato e la configurazione dello stream di dati prevista. Una risposta HTTP corretta da sola non stabilisce che il portinaio è stato selezionato per la pagina. Vedere [Configurare la superficie](deployment/deployment.md#configure-the-surface) e [Verificare la distribuzione](deployment/deployment.md#verify-the-deployment).
+
+### Come devo valutare il caricamento dello script e il suo impatto sul mio sito web?
+
+Misura le pagine rappresentative con e senza Brand Concierge Web SDK e Web Client, incluse le visite iniziali e ripetute. Confrontare i byte degli script trasferiti, la reattività della pagina e il tempo intercorso tra l&#39;apertura della console e lo stato pronto. Se valuti il caricamento durante un periodo di inattività o alla prima interazione, pondera la responsività della pagina rispetto all’attesa aggiuntiva quando il visitatore apre il portinaio. Mantenere lo script documentato, la configurazione e l&#39;ordine di inizializzazione; non si devono assumere dimensioni del bundle, latenza o impostazioni di ritardo fisse. Vedere [Installazione di Web SDK e Web Client](developer-customization-guide.md#installation).
+
+### L’integrazione nativa di Commerce richiede un’esportazione del catalogo?
+
+No. Il percorso di individuazione nativo di Adobe Commerce utilizza Catalog Service e Live Search tramite Commerce MCP. Quando un’abilità chiama l’integrazione, cerca le informazioni tramite i servizi Commerce connessi anziché utilizzare un flusso di lavoro di esportazione/importazione catalogo. Configura la connessione Commerce pertinente e collegala alle abilità che richiedono l’accesso al catalogo. Le informazioni restituite riflettono i dati disponibili tramite tali servizi, inclusa l’elaborazione dell’indicizzazione e dell’aggiornamento; una ricerca in tempo reale non garantisce che sia già disponibile una modifica a monte. Consulta [Configurare le integrazioni](concierge-management/concierge-management.md#configure-integrations).
+
+### Brand Concierge è in grado di eseguire transazioni specifiche?
+
+Le azioni specifiche per l’azienda dipendono dalle integrazioni e dalle funzionalità di back-end disponibili per il concierge. Se il servizio richiesto non è disponibile tramite un’integrazione esistente, è necessaria assistenza tecnica per collegarlo tramite un’API, MCP o un’integrazione agente come A2A. Configura l’abilità pertinente per utilizzare tale integrazione. L’aggiunta di una sola istruzione di annullamento o rimborso non crea la funzionalità di back-end né stabilisce il supporto nativo per tale transazione. Vedi [Funzionalità e limiti](skills-and-integrations.md#capabilities-and-limits-the-self-serve-boundary).
+
 ### Brand Concierge può funzionare come un sistema di recupero di generazione aumentata (RAG) sui miei contenuti e dati?
 
 Sì. Brand Concierge crea un livello RAG in base alla conoscenza che acquisisce. Quando un’origine di conoscenza viene creata da URL o una mappa del sito, Brand Concierge raccoglie il contenuto e ne crea un database vettoriale dietro le quinte.
@@ -224,7 +264,7 @@ Brand Concierge si connette ad Adobe Commerce tramite Adobe Commerce MCP (Model 
 
 ### Brand Concierge supporta gli acquisti oltre la navigazione del catalogo e i consigli?
 
-Oggi Brand Concierge supporta l&#39;individuazione dei prodotti. Azioni di e-commerce più approfondite, come l’aggiunta di articoli a un carrello o il pagamento, sono pianificati per miglioramenti futuri.
+Brand Concierge supporta l’individuazione dei prodotti e l’aggiunta di prodotti a un carrello tramite l’integrazione nativa Adobe Commerce MCP (Model Context Protocol). Le competenze pertinenti e l’integrazione di Commerce MCP devono essere configurate per la distribuzione. Pagamento è un miglioramento futuro pianificato.
 
 ### Cosa succede se il mio sito non è su Adobe?
 
@@ -236,7 +276,7 @@ Quando viene attivato il trasferimento dell’agente, Brand Concierge trasferisc
 
 ### Posso supportare più lingue?
 
-Sì. Configurare il supporto linguistico per ogni assistente in base alla base cliente. Brand Concierge rileva la lingua del cliente e risponde di conseguenza.
+Brand Concierge supporta 10 lingue di risposta testuale: inglese, spagnolo, francese, tedesco, italiano, portoghese brasiliano, cinese semplificato, cinese tradizionale, giapponese e coreano. Select la lingua di risposta al momento della creazione del portinaio. Questo elenco descrive le risposte testuali, non il supporto del linguaggio vocale. Consulta [Funzionalità multilingue](../getting-started/multilingual-capabilities.md).
 
 ### Posso tracciare eventi personalizzati da Brand Concierge nella mia analisi?
 
