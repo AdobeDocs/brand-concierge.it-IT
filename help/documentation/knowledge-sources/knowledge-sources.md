@@ -4,7 +4,7 @@ description: Scopri come creare AEM Sites, collegamenti a siti web e origini di 
 product_v2:
   - id: b6ee73fe-bdc6-47d9-99a2-80194514dd40
     internal-label: Brand Concierge
-source-git-commit: 79bc10f81631c3a1bc6a99f5c0aa63b4aade8e5e
+source-git-commit: c1f41fdeb2783cd45dbbffcddee5880464032315
 workflow-type: tm+mt
 source-wordcount: '984'
 ht-degree: 1%
@@ -62,7 +62,7 @@ Utilizza un&#39;origine di conoscenza Collegamenti a un sito Web per la ricerca 
 1. (Facoltativo) Pianificare una frequenza di aggiornamento, ad esempio settimanale in un giorno e in un&#39;ora specifici, per mantenere aggiornata la fonte di conoscenza con le modifiche apportate al sito Web.
 1. Select **Aggiungi** o **Crea**.
 
-Quando crei una sorgente di conoscenza dei collegamenti al sito web in Brand Concierge, il sistema scansiona gli URL forniti singolarmente, in un file CSV o tramite una mappa del sito e ne utilizza il contenuto per creare la sorgente di conoscenza. Gli URL forniti possono puntare a pagine web o documenti PDF.
+Quando crei una sorgente di conoscenza dei collegamenti al sito web in Brand Concierge, il sistema scansiona gli URL forniti singolarmente, in un file CSV o tramite una mappa del sito, e ne utilizza il contenuto per creare la sorgente di conoscenza. Gli URL forniti possono puntare a pagine web o documenti PDF.
 
 I collegamenti del sito web non seguono automaticamente ogni collegamento in una pagina fornita per acquisire l’intero sito web. Ad esempio, l’aggiunta di un URL di pagina non include un PDF semplicemente perché la pagina vi è collegata. Per includere tale documento, aggiungi il relativo URL PDF singolarmente, nel file CSV o tramite la mappa del sito.
 
